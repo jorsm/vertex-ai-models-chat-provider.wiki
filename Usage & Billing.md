@@ -2,6 +2,14 @@
 
 Track your local Vertex AI usage and estimated costs inside VS Code.
 
+## Table of Contents
+- [Local dashboard](#local-dashboard)
+- [Cost estimation](#cost-estimation)
+- [Billing warning](#billing-warning)
+- [Persistent usage logs](#persistent-usage-logs)
+- [Google Cloud Billing link](#google-cloud-billing-link)
+- [When to use the dashboard](#when-to-use-the-dashboard)
+
 ## Local dashboard
 
 The extension provides a built-in dashboard called **Vertex AI Usage & Costs**. It displays:

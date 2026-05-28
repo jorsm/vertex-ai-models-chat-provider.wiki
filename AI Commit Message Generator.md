@@ -2,6 +2,13 @@
 
 Generate conventional commit messages directly from VS Code's Source Control view.
 
+## Table of Contents
+- [What it does](#what-it-does)
+- [How to run it](#how-to-run-it)
+- [Requirements](#requirements)
+- [What it uses](#what-it-uses)
+- [Benefits](#benefits)
+
 ## What it does
 
 The extension uses Vertex AI to analyze your staged Git changes and write a professional commit message.

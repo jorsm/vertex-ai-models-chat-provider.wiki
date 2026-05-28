@@ -2,6 +2,13 @@
 
 This extension discovers available Vertex AI models automatically based on your configured Google Cloud project.
 
+## Table of Contents
+- [How discovery works](#how-discovery-works)
+- [Supported models](#supported-models)
+- [Switching projects](#switching-projects)
+- [Manual refresh](#manual-refresh)
+- [Authentication and errors](#authentication-and-errors)
+
 ## How discovery works
 
 When the extension starts, it probes supported GCP regions in order:

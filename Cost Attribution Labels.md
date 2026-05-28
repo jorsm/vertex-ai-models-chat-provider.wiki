@@ -2,6 +2,15 @@
 
 The extension supports optional cost attribution labels for Vertex AI API requests.
 
+## Table of Contents
+- [Why labels matter](#why-labels-matter)
+- [Opt-in settings](#opt-in-settings)
+- [How values are created](#how-values-created)
+    - [User label](#user-label)
+    - [Project label](#project-label)
+- [Label sanitation rules](#label-sanitation-rules)
+- [What this means for users](#what-this-means-for-users)
+
 ## Why labels matter
 
 When enabled, the extension adds labels to Vertex AI requests so your organization can track usage and cost in Google Cloud more precisely.

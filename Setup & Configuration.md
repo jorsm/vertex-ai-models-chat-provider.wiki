@@ -2,6 +2,14 @@
 
 Configure the extension with your Google Cloud project and usage preferences.
 
+## Table of Contents
+- [Key settings](#key-settings)
+- [Example workspace settings](#example-workspace-settings)
+- [Workspace vs global settings](#workspace-vs-global-settings)
+- [Automatic configuration migration](#automatic-configuration-migration)
+- [Retry behavior](#retry-behavior)
+- [Recommended settings](#recommended-settings)
+
 ## Key settings
 
 All settings use the `vertexAiChat` namespace.

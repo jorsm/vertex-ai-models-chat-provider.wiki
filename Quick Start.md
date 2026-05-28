@@ -2,6 +2,15 @@
 
 Get started quickly with Vertex AI models in VS Code.
 
+## Table of Contents
+- [1. Install the extension](#1-install-the-extension)
+- [2. Authenticate with Google Cloud](#2-authenticate-with-google-cloud)
+- [3. Enable Vertex AI](#3-enable-vertex-ai)
+- [4. Set your GCP Project ID in VS Code](#4-set-your-gcp-project-id-in-vs-code)
+- [5. Open the Chat panel](#5-open-the-chat-panel)
+- [6. Refresh models manually (optional)](#6-refresh-models-manually-optional)
+- [7. Open usage and billing dashboard](#7-open-usage-and-billing-dashboard)
+
 ## 1. Install the extension
 
 Install **Vertex AI Models Chat Provider** from the VS Code Marketplace.

@@ -2,6 +2,14 @@
 
 Use these steps when the extension does not behave as expected.
 
+## Table of Contents
+- [Check the output channel](#check-the-output-channel)
+- [Refresh models](#refresh-models)
+- [Authentication issues](#authentication-issues)
+- [Common problems](#common-problems)
+- [Old settings migration](#old-settings-migration)
+- [Debug tools](#debug-tools)
+
 ## Check the output channel
 
 Open the VS Code Output panel and select **Vertex AI Models Chat Provider**.

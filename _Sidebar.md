@@ -1,9 +1,9 @@
-- Home
-- Quick Start
-- Setup & Configuration
-- Usage & Billing
-- Advanced Billing Reports
-- Model Discovery & Project Switching
-- Cost Attribution Labels
-- AI Commit Message Generator
-- Diagnostics & Troubleshooting
+- [Home](Home)
+- [Quick Start](Quick-Start)
+- [Setup & Configuration](Setup-&-Configuration)
+- [Usage & Billing](Usage-&-Billing)
+- [Advanced Billing Reports](Advanced-Billing-Reports)
+- [Model Discovery & Project Switching](Model-Discovery-&-Project-Switching)
+- [Cost Attribution Labels](Cost-Attribution-Labels)
+- [AI Commit Message Generator](AI-Commit-Message-Generator)
+- [Diagnostics & Troubleshooting](Diagnostics-&-Troubleshooting)
