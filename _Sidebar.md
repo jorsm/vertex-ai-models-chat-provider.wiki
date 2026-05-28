@@ -1,0 +1,9 @@
+- Home
+- Quick Start
+- Setup & Configuration
+- Usage & Billing
+- Advanced Billing Reports
+- Model Discovery & Project Switching
+- Cost Attribution Labels
+- AI Commit Message Generator
+- Diagnostics & Troubleshooting
