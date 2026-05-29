@@ -1,6 +1,7 @@
 - [Home](Home)
 - [Quick Start](Quick-Start)
 - [Setup & Configuration](Setup-&-Configuration)
+- [Service Account Authentication](Service-Account-Authentication)
 - [Usage & Billing](Usage-&-Billing)
 - [Advanced Billing Reports](Advanced-Billing-Reports)
 - [Model Discovery & Project Switching](Model-Discovery-&-Project-Switching)

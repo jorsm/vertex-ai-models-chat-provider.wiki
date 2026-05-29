@@ -3,12 +3,15 @@
 Configure the extension with your Google Cloud project and usage preferences.
 
 ## Table of Contents
-- [Key settings](#key-settings)
-- [Example workspace settings](#example-workspace-settings)
-- [Workspace vs global settings](#workspace-vs-global-settings)
-- [Automatic configuration migration](#automatic-configuration-migration)
-- [Retry behavior](#retry-behavior)
-- [Recommended settings](#recommended-settings)
+- [Setup \& Configuration](#setup--configuration)
+  - [Table of Contents](#table-of-contents)
+  - [Key settings](#key-settings)
+  - [Authentication Methods](#authentication-methods)
+  - [Example workspace settings](#example-workspace-settings)
+  - [Workspace vs global settings](#workspace-vs-global-settings)
+  - [Automatic configuration migration](#automatic-configuration-migration)
+  - [Retry behavior](#retry-behavior)
+  - [Recommended settings](#recommended-settings)
 
 ## Key settings
 
@@ -21,6 +24,14 @@ All settings use the `vertexAiChat` namespace.
 | `vertexAiChat.hideBillingWarning`      | `boolean` | `false` | Hide the estimated cost warning banner in the usage dashboard.                      |
 | `vertexAiChat.enableUserLabel`         | `boolean` | `false` | Opt in to add your user email as a `vscode-vertex-ai-user` label.                   |
 | `vertexAiChat.enableProjectLabel`      | `boolean` | `false` | Opt in to add the workspace name as a `vscode-vertex-ai-project` label.             |
+## Authentication Methods
+
+The extension supports three ways to authenticate, resolved in this order:
+1. **Service Account Selection**: A private choice made via the `Select Authentication Method` command.
+2. **Environment Variable**: `GOOGLE_APPLICATION_CREDENTIALS` pointing to a key file.
+3. **Application Default Credentials**: Standard `gcloud auth` login.
+
+See [Quick Start](Quick-Start#2-authenticate-with-google-cloud) and [Service Account Authentication](Service-Account-Authentication) for more.
 
 ## Example workspace settings
 

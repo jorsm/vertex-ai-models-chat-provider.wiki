@@ -3,12 +3,17 @@
 Use these steps when the extension does not behave as expected.
 
 ## Table of Contents
-- [Check the output channel](#check-the-output-channel)
-- [Refresh models](#refresh-models)
-- [Authentication issues](#authentication-issues)
-- [Common problems](#common-problems)
-- [Old settings migration](#old-settings-migration)
-- [Debug tools](#debug-tools)
+
+- [Diagnostics \& Troubleshooting](#diagnostics--troubleshooting)
+  - [Table of Contents](#table-of-contents)
+  - [Check the output channel](#check-the-output-channel)
+  - [Refresh models](#refresh-models)
+  - [Authentication issues](#authentication-issues)
+    - [Standard Credentials (ADC)](#standard-credentials-adc)
+    - [Service Accounts](#service-accounts)
+  - [Common problems](#common-problems)
+  - [Old settings migration](#old-settings-migration)
+  - [Debug tools](#debug-tools)
 
 ## Check the output channel
 
@@ -31,6 +36,8 @@ If discovery fails, the extension may also show a warning or error message.
 
 ## Authentication issues
 
+### Standard Credentials (ADC)
+
 If credentials are invalid or expired, run:
 
 ```bash
@@ -38,6 +45,14 @@ gcloud auth application-default login --project YOUR_PROJECT_ID --quiet
 ```
 
 The extension can prompt you for sign-in and attempt recovery when it detects expired credentials.
+
+### Service Accounts
+
+If you see a warning: *"Vertex AI: Could not load Service Account 'Name'..."*:
+
+- You may have deleted the secret or moved the JSON file.
+- Use `Vertex AI: Select Authentication Method` to re-select a valid key or switch back to ADC.
+- You can suppress this warning for a specific project by clicking **"Don't Show Again"** in the notification.
 
 ## Common problems
 

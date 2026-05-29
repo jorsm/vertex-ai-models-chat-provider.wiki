@@ -3,13 +3,15 @@
 Get started quickly with Vertex AI models in VS Code.
 
 ## Table of Contents
-- [1. Install the extension](#1-install-the-extension)
-- [2. Authenticate with Google Cloud](#2-authenticate-with-google-cloud)
-- [3. Enable Vertex AI](#3-enable-vertex-ai)
-- [4. Set your GCP Project ID in VS Code](#4-set-your-gcp-project-id-in-vs-code)
-- [5. Open the Chat panel](#5-open-the-chat-panel)
-- [6. Refresh models manually (optional)](#6-refresh-models-manually-optional)
-- [7. Open usage and billing dashboard](#7-open-usage-and-billing-dashboard)
+- [Quick Start](#quick-start)
+  - [Table of Contents](#table-of-contents)
+  - [1. Install the extension](#1-install-the-extension)
+  - [2. Authenticate with Google Cloud](#2-authenticate-with-google-cloud)
+  - [3. Enable Vertex AI](#3-enable-vertex-ai)
+  - [4. Set your GCP Project ID in VS Code](#4-set-your-gcp-project-id-in-vs-code)
+  - [5. Open the Chat panel](#5-open-the-chat-panel)
+  - [6. Refresh models manually (optional)](#6-refresh-models-manually-optional)
+  - [7. Open usage and billing dashboard](#7-open-usage-and-billing-dashboard)
 
 ## 1. Install the extension
 
@@ -17,19 +19,21 @@ Install **Vertex AI Models Chat Provider** from the VS Code Marketplace.
 
 ## 2. Authenticate with Google Cloud
 
-This extension uses your Google Cloud identity via **Application Default Credentials**.
+This extension supports two authentication methods:
 
-Open a terminal and run:
+### Option A: Standard Credentials (ADC)
+Uses your local `gcloud` identity. Run:
 
 ```bash
 gcloud auth application-default login
 ```
 
-If you want to bind the authentication to a specific project, add `--project`:
+### Option B: Service Accounts (Recommended for Teams)
+Use a JSON key without installing the `gcloud` SDK:
+1. Run command: `Vertex AI: Paste Service Account JSON Key`
+2. Paste your JSON and give it a name.
 
-```bash
-gcloud auth application-default login --project YOUR_PROJECT_ID --quiet
-```
+See [Service Account Authentication](Service-Account-Authentication) for details.
 
 ## 3. Enable Vertex AI
 
