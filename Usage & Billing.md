@@ -3,12 +3,19 @@
 Track your local Vertex AI usage and estimated costs inside VS Code.
 
 ## Table of Contents
-- [Local dashboard](#local-dashboard)
-- [Cost estimation](#cost-estimation)
-- [Billing warning](#billing-warning)
-- [Persistent usage logs](#persistent-usage-logs)
-- [Google Cloud Billing link](#google-cloud-billing-link)
-- [When to use the dashboard](#when-to-use-the-dashboard)
+
+- [Usage \& Billing](#usage--billing)
+  - [Table of Contents](#table-of-contents)
+  - [Local dashboard](#local-dashboard)
+  - [Status bar indicators](#status-bar-indicators)
+    - [Cost Display](#cost-display)
+    - [Authentication Icons](#authentication-icons)
+    - [Detailed Tooltip](#detailed-tooltip)
+  - [Cost estimation](#cost-estimation)
+  - [Billing warning](#billing-warning)
+  - [Persistent usage logs](#persistent-usage-logs)
+  - [Google Cloud Billing link](#google-cloud-billing-link)
+  - [When to use the dashboard](#when-to-use-the-dashboard)
 
 ## Local dashboard
 
@@ -23,6 +30,27 @@ The extension provides a built-in dashboard called **Vertex AI Usage & Costs**. 
 - Per-model usage summary
 
 Open the dashboard by clicking the Vertex AI cost status bar item in VS Code.
+
+## Status bar indicators
+
+The extension displays your daily usage and authentication status in the VS Code status bar (typically at the bottom right).
+
+### Cost Display
+The status bar shows `Today: $X.XX` representing the total estimated cost for the current day.
+
+### Authentication Icons
+The icon next to the cost changes based on your active authentication method:
+- **$(cloud) (Cloud)**: Using standard `gcloud` Application Default Credentials (ADC).
+- **$(key) (Key)**: Using a Service Account stored in VS Code Secrets.
+- **$(file) (File)**: Using a local JSON key file path.
+- **$(pulse) (Pulse)**: Default/Initial state.
+
+### Detailed Tooltip
+Hovering over the status bar item reveals a detailed tooltip containing:
+- **Today's Cost**: Estimated total for the current UTC day.
+- **Project ID**: The active GCP project ID and its **Source** (Workspace Setting, Global Setting, or Default).
+- **Auth Method**: A description of how you are currently authenticated.
+- **Account Identity**: The email address associated with the current session (if available).
 
 ## Cost estimation
 

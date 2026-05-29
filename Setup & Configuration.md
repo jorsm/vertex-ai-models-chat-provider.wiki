@@ -3,6 +3,7 @@
 Configure the extension with your Google Cloud project and usage preferences.
 
 ## Table of Contents
+
 - [Setup \& Configuration](#setup--configuration)
   - [Table of Contents](#table-of-contents)
   - [Key settings](#key-settings)
@@ -17,16 +18,20 @@ Configure the extension with your Google Cloud project and usage preferences.
 
 All settings use the `vertexAiChat` namespace.
 
-| Setting                                | Type      | Default | Description                                                                         |
-| -------------------------------------- | --------- | ------- | ----------------------------------------------------------------------------------- |
-| `vertexAiChat.projectId`               | `string`  | `""`    | Required. The GCP Project ID used for Vertex AI authentication and model discovery. |
-| `vertexAiChat.retryMaxDurationMinutes` | `integer` | `30`    | Maximum retry duration for transient API failures such as `429` or `503`.           |
-| `vertexAiChat.hideBillingWarning`      | `boolean` | `false` | Hide the estimated cost warning banner in the usage dashboard.                      |
-| `vertexAiChat.enableUserLabel`         | `boolean` | `false` | Opt in to add your user email as a `vscode-vertex-ai-user` label.                   |
-| `vertexAiChat.enableProjectLabel`      | `boolean` | `false` | Opt in to add the workspace name as a `vscode-vertex-ai-project` label.             |
+| Setting                                | Type      | Default | Description                                                                                                          |
+| -------------------------------------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `vertexAiChat.projectId`               | `string`  | `""`    | Required. The GCP Project ID used for Vertex AI authentication and model discovery. Supports resource-aware scoping. |
+| `vertexAiChat.retryMaxDurationMinutes` | `integer` | `30`    | Maximum retry duration for transient API failures such as `429` or `503`.                                            |
+| `vertexAiChat.hideBillingWarning`      | `boolean` | `false` | Hide the estimated cost warning banner in the usage dashboard.                                                       |
+| `vertexAiChat.enableUserLabel`         | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-user` label to requests.                                                           |
+| `vertexAiChat.userLabelValue`          | `string`  | `""`    | Optional. Custom value for the user label. If empty, derived from active identity.                                   |
+| `vertexAiChat.enableProjectLabel`      | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-project` label to requests.                                                        |
+| `vertexAiChat.projectLabelValue`       | `string`  | `""`    | Optional. Custom value for the project label. If empty, derived from workspace name.                                 |
+
 ## Authentication Methods
 
 The extension supports three ways to authenticate, resolved in this order:
+
 1. **Service Account Selection**: A private choice made via the `Select Authentication Method` command.
 2. **Environment Variable**: `GOOGLE_APPLICATION_CREDENTIALS` pointing to a key file.
 3. **Application Default Credentials**: Standard `gcloud auth` login.
@@ -47,6 +52,8 @@ To keep billing tied to a specific project for a repository, use `.vscode/settin
 
 - **Workspace settings** are useful when you switch between multiple projects or clients.
 - **Global settings** are fine for a single development environment.
+
+Most settings are **resource-aware**, meaning you can override them at the Workspace Folder level in multi-root workspaces. This is particularly useful for `vertexAiChat.projectId` and cost attribution labels.
 
 The extension automatically re-runs model discovery when `vertexAiChat.projectId` changes.
 

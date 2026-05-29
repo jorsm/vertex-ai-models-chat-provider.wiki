@@ -49,6 +49,8 @@ The extension uses `vertexAiChat.projectId` to determine which GCP project to qu
 
 To switch projects, update your workspace settings and save. You should see a notification that discovery has restarted.
 
+You can verify the active Project ID and its configuration source (e.g. Workspace vs Global setting) by hovering over the [Status Bar](Usage-&-Billing#status-bar-indicators).
+
 ## Manual refresh
 
 If your project permissions or model availability changes, refresh discovery manually:

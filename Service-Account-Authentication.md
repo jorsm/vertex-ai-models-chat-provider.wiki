@@ -56,7 +56,9 @@ You can switch between your stored secrets, file paths, or return to the default
 
 1. Run the command: `Vertex AI: Select Authentication Method`
 2. Pick from the list of your named secrets or local files.
-3. To stop using a service account, select `Use Default Credentials (gcloud login)`.
+3. To stop using a service account and return to default ADC, run `Vertex AI: Clear Authentication Method (Use ADC)` or select `Use Default Credentials (gcloud login)` from the list.
+
+The [Status Bar](Usage-&-Billing#status-bar-indicators) will update its icon to reflect your current authentication method.
 
 ## Project ID Overrides
 
@@ -65,6 +67,8 @@ The extension resolves the GCP Project ID in this order:
 1. **Settings**: The value in `vertexAiChat.projectId` (Workspace or User settings).
 2. **JSON Key**: The `project_id` field inside your active Service Account JSON.
 3. **System Default**: The default project configured in your local `gcloud` context.
+
+The active Project ID and its configuration source (e.g., "Workspace Setting", "Global Setting") are visible in the [Status Bar tooltip](Usage-&-Billing#status-bar-indicators).
 
 This allows you to use one Service Account key to access multiple projects by simply changing the Project ID in your VS Code settings.
 
