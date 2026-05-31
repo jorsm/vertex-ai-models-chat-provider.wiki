@@ -1,6 +1,8 @@
 # Cost Attribution Labels
 
-The extension supports optional cost attribution labels for Vertex AI API requests.
+The extension supports optional cost attribution labels for Vertex AI API requests, with the following limitations:
+
+> **Note**: Labels are currently supported only for **Gemini** and **Model-as-a-Service (MaaS)** open-weight models. The Anthropic/Claude SDK does not support custom labels, so they will not be sent when using Claude models.
 
 ## Table of Contents
 

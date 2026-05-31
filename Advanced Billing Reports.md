@@ -2,13 +2,17 @@
 
 While the local dashboard provides real-time estimates, large teams often need a single source of truth for cross-user reporting and historical analysis. By using **Google Cloud Billing Export to BigQuery**, you can query the exact costs attributed to your VS Code sessions using SQL.
 
+> **Note**: Cost attribution labels are currently supported only for **Gemini** and **Model-as-a-Service (MaaS)** open-weight models. Claude models do not support custom labels due to limitations in the Anthropic SDK.
+
 ## Table of Contents
-- [Why use BigQuery for billing?](#why-use-bigquery-for-billing)
-- [Setup: Exporting Billing to BigQuery](#setup-exporting-billing-to-bigquery)
-- [Querying the Data](#querying-the-data)
+- [Advanced Billing Reports](#advanced-billing-reports)
+  - [Table of Contents](#table-of-contents)
+  - [Why use BigQuery for billing?](#why-use-bigquery-for-billing)
+  - [Setup: Exporting Billing to BigQuery](#setup-exporting-billing-to-bigquery)
+  - [Querying the Data](#querying-the-data)
     - [Basic Usage Query](#basic-usage-query)
     - [Aggregated Spend by User](#aggregated-spend-by-user)
-- [Requirements for Reporting](#requirements-for-reporting)
+  - [Requirements for Reporting](#requirements-for-reporting)
 
 ## Why use BigQuery for billing?
 

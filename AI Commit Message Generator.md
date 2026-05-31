@@ -3,11 +3,13 @@
 Generate conventional commit messages directly from VS Code's Source Control view.
 
 ## Table of Contents
-- [What it does](#what-it-does)
-- [How to run it](#how-to-run-it)
-- [Requirements](#requirements)
-- [What it uses](#what-it-uses)
-- [Benefits](#benefits)
+- [AI Commit Message Generator](#ai-commit-message-generator)
+  - [Table of Contents](#table-of-contents)
+  - [What it does](#what-it-does)
+  - [How to run it](#how-to-run-it)
+  - [Requirements](#requirements)
+  - [What it uses](#what-it-uses)
+  - [Benefits](#benefits)
 
 ## What it does
 
@@ -33,7 +35,7 @@ The command is available in the Git SCM toolbar as a wand icon and also in the C
 
 ## What it uses
 
-The message generator sends your staged diff to a Vertex AI model and streams the response into the Git commit input box.
+The message generator sends your staged diff to Gemini 3 Flash model and streams the response into the Git commit input box.
 
 It also records usage metrics so the cost dashboard can show the token impact of the request.
 
