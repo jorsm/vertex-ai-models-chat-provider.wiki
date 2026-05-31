@@ -22,7 +22,7 @@ For each region, it checks whether the models configured in `models.json` are av
 
 ## Supported models
 
-The extension includes model support for both Google Gemini and Anthropic Claude families.
+The extension includes model support for Google Gemini, Anthropic Claude, and MaaS open-weight models.
 
 ### Google Gemini
 
@@ -39,6 +39,14 @@ The extension includes model support for both Google Gemini and Anthropic Claude
 - `Claude Opus 4.6`
 - `Claude Sonnet 4.6`
 - `Claude Haiku 4.5`
+
+### MaaS — Open-Weight Models
+
+- `Qwen3 Coder 480B` (Alibaba)
+- `DeepSeek V3.2` (DeepSeek)
+- `Kimi K2 Thinking` (Moonshot AI)
+
+See [Model-as-a-Service (MaaS)](Model-as-a-Service-(MaaS)) for details on open-weight model support, thinking/reasoning modes, and per-model configuration.
 
 ## Switching projects
 

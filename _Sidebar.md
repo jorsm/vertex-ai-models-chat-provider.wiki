@@ -5,6 +5,7 @@
 - [Usage & Billing](Usage-&-Billing)
 - [Advanced Billing Reports](Advanced-Billing-Reports)
 - [Model Discovery & Project Switching](Model-Discovery-&-Project-Switching)
+- [Model-as-a-Service (MaaS)](Model-as-a-Service-(MaaS))
 - [Cost Attribution Labels](Cost-Attribution-Labels)
 - [AI Commit Message Generator](AI-Commit-Message-Generator)
 - [Diagnostics & Troubleshooting](Diagnostics-&-Troubleshooting)
