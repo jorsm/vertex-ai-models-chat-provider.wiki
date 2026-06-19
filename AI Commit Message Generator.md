@@ -26,7 +26,7 @@ It is designed to produce messages in [Conventional Commits](https://www.convent
 
 The command is available in the Git SCM toolbar as a wand icon and also in the Command Palette as:
 
-- `Vertex AI Models Chat Provider: Generate Commit Message`
+- `Google Agent Platform: Generate Commit Message`
 
 ## Requirements
 

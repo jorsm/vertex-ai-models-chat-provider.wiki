@@ -30,7 +30,7 @@ gcloud auth application-default login
 
 ### Option B: Service Accounts (Recommended for Teams)
 Use a JSON key without installing the `gcloud` SDK:
-1. Run command: `Vertex AI: Paste Service Account JSON Key`
+1. Run command: `Google Agent Platform: Paste Service Account JSON Key`
 2. Paste your JSON and give it a name.
 
 See [Service Account Authentication](Service-Account-Authentication) for details.
@@ -65,7 +65,7 @@ Once your project is configured, the extension automatically discovers available
 
 If you update model access or project permissions, run the command:
 
-- `Vertex AI Models Chat Provider: Refresh Models`
+- `Google Agent Platform: Refresh Models`
 
 ## 7. Open usage and billing dashboard
 

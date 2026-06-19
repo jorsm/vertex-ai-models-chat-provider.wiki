@@ -30,7 +30,7 @@ This channel logs:
 
 If model availability changes, refresh manually:
 
-- `Vertex AI Models Chat Provider: Refresh Models`
+- `Google Agent Platform: Refresh Models`
 
 If discovery fails, the extension may also show a warning or error message.
 
@@ -51,7 +51,7 @@ The extension can prompt you for sign-in and attempt recovery when it detects ex
 If you see a warning: *"Vertex AI: Could not load Service Account 'Name'..."*:
 
 - You may have deleted the secret or moved the JSON file.
-- Use `Vertex AI: Select Authentication Method` to re-select a valid key or switch back to ADC.
+- Use `Google Agent Platform: Select Authentication Method` to re-select a valid key or switch back to ADC.
 - You can suppress this warning for a specific project by clicking **"Don't Show Again"** in the notification.
 
 ## Common problems
@@ -74,6 +74,6 @@ If you previously used the legacy `vertexAnthropic` namespace, the extension aut
 
 The extension also exposes a tool dump command for debugging installed language model tools:
 
-- `Vertex AI Models Chat Provider: Dump Installed Tools Schema`
+- `Google Agent Platform: Dump Installed Tools Schema`
 
 This command writes tool names, descriptions, and input schemas to the output channel.

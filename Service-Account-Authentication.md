@@ -37,7 +37,7 @@ The extension uses a "Zero-Pollution" strategy for authentication. Your authenti
 
 This is the most secure method as it keeps the key content within VS Code's encrypted secret store.
 
-1. Run the command: `Vertex AI: Paste Service Account JSON Key`
+1. Run the command: `Google Agent Platform: Paste Service Account JSON Key`
 2. Paste the full content of your Google Cloud JSON key.
 3. Provide a friendly name (e.g., `Client-A`).
 4. The key is now saved globally and activated for the current workspace.
@@ -46,7 +46,7 @@ This is the most secure method as it keeps the key content within VS Code's encr
 
 If you prefer to keep your keys as files on your disk:
 
-1. Run the command: `Vertex AI: Select Service Account JSON File`
+1. Run the command: `Google Agent Platform: Select Service Account JSON File`
 2. Select your JSON key file using the native file picker.
 3. The **absolute path** is saved locally for this workspace only.
 
@@ -54,9 +54,9 @@ If you prefer to keep your keys as files on your disk:
 
 You can switch between your stored secrets, file paths, or return to the default `gcloud` login at any time:
 
-1. Run the command: `Vertex AI: Select Authentication Method`
+1. Run the command: `Google Agent Platform: Select Authentication Method`
 2. Pick from the list of your named secrets or local files.
-3. To stop using a service account and return to default ADC, run `Vertex AI: Clear Authentication Method (Use ADC)` or select `Use Default Credentials (gcloud login)` from the list.
+3. To stop using a service account and return to default ADC, run `Google Agent Platform: Clear Authentication Method (Use ADC)` or select `Use Default Credentials (gcloud login)` from the list.
 
 The [Status Bar](Usage-&-Billing#status-bar-indicators) will update its icon to reflect your current authentication method.
 

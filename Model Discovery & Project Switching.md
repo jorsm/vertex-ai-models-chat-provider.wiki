@@ -35,8 +35,8 @@ You can customize the list of models and region priorities by creating your own 
 
 Use the following commands from the Command Palette (`Ctrl+Shift+P`):
 
-- `Google Agent Platform: Open Workspace models.json`: Creates (if missing) and opens `.vscode/models.json`. This file can be committed to Git to share model configurations with your team.
-- `Google Agent Platform: Open User models.json`: Creates (if missing) and opens your private user-level `models.json`.
+- `Google Agent Platform: Open Workspace Models Catalog File`: Creates (if missing) and opens `.vscode/models.json`. This file can be committed to Git to share model configurations with your team.
+- `Google Agent Platform: Open User Models Catalog File`: Creates (if missing) and opens your private user-level `models.json`.
 
 ### Features
 
@@ -90,7 +90,7 @@ You can verify the active Project ID and its configuration source (e.g. Workspac
 
 If your project permissions or model availability changes, refresh discovery manually:
 
-- `Vertex AI Models Chat Provider: Refresh Models`
+- `Google Agent Platform: Refresh Models`
 
 This is useful after enabling new models in the Vertex AI Model Garden or changing IAM roles.
 

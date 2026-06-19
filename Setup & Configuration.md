@@ -33,7 +33,7 @@ All settings use the `vertexAiChat` namespace.
 
 The extension supports three ways to authenticate, resolved in this order:
 
-1. **Service Account Selection**: A private choice made via the `Select Authentication Method` command.
+1. **Service Account Selection**: A private choice made via the `Google Agent Platform: Select Authentication Method` command.
 2. **Environment Variable**: `GOOGLE_APPLICATION_CREDENTIALS` pointing to a key file.
 3. **Application Default Credentials**: Standard `gcloud auth` login.
 
