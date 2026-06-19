@@ -11,6 +11,7 @@ Configure the extension with your Google Cloud project and usage preferences.
   - [Example workspace settings](#example-workspace-settings)
   - [Workspace vs global settings](#workspace-vs-global-settings)
   - [Automatic configuration migration](#automatic-configuration-migration)
+  - [Custom Model Catalog](#custom-model-catalog)
   - [Retry behavior](#retry-behavior)
   - [Recommended settings](#recommended-settings)
 
@@ -61,6 +62,17 @@ The extension automatically re-runs model discovery when `vertexAiChat.projectId
 
 If you previously used the older `vertexAnthropic` configuration namespace, the extension automatically migrates
 `vertexAnthropic.projectId` and `vertexAnthropic.hideBillingWarning` into `vertexAiChat`.
+
+## Custom Model Catalog
+
+You can manage your model list and region priorities using custom `models.json` files.
+
+| Command                                             | Description                                           |
+| --------------------------------------------------- | ----------------------------------------------------- |
+| `Google Agent Platform: Open Workspace models.json` | Creates/opens `.vscode/models.json` for team sharing. |
+| `Google Agent Platform: Open User models.json`      | Creates/opens a private user-level `models.json`.     |
+
+See [Model Discovery & Project Switching](Model-Discovery-&-Project-Switching#custom-model-catalog) for more details on precedence and features.
 
 ## Retry behavior
 

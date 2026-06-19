@@ -2,9 +2,12 @@
 
 Welcome to the documentation for the **Vertex AI Models Chat Provider** extension. This wiki explains how to install, configure, and use the extension inside VS Code, with a focus on Google Cloud Vertex AI model discovery, cost tracking, and workspace billing controls.
 
-## Why this extension exists
+## Key Features
 
-The extension makes **Google Cloud Vertex AI** models available through the native VS Code Chat panel without requiring API keys. It uses your configured **GCP Project ID** and **Application Default Credentials** to discover available Gemini and Claude models, track usage locally, and connect billing information to the correct project.
-
-> Tip: If you use multiple workspaces for different customers or internal projects, configure `vertexAiChat.projectId` inside each workspace to keep billing and model discovery aligned with the active project.
+- **⚡ Native Integration**: Uses standard VS Code Chat without separate UI windows.
+- **🔒 Secure Auth**: Support for ADC (`gcloud auth`) and Service Account JSON keys.
+- **🏢 Billing Scoping**: Configure Project IDs per workspace to keep costs separate.
+- **🗂️ Custom Model Catalog**: Override the default model list with workspace (`.vscode/models.json`) or user-level catalogs.
+- **📊 Usage Tracking**: Real-time cost estimation and ECharts-powered dashboard.
+- **🪄 AI Commit Messages**: Generate professional commit messages using Vertex AI.
 

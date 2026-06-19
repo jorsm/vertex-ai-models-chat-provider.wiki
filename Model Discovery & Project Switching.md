@@ -4,6 +4,7 @@ This extension discovers available Vertex AI models automatically based on your 
 
 ## Table of Contents
 - [How discovery works](#how-discovery-works)
+- [Custom Model Catalog](#custom-model-catalog)
 - [Supported models](#supported-models)
 - [Switching projects](#switching-projects)
 - [Manual refresh](#manual-refresh)
@@ -18,7 +19,33 @@ When the extension starts, it probes supported GCP regions in order:
 3. `europe-west1`
 4. `asia-southeast1`
 
-For each region, it checks whether the models configured in `models.json` are available in your project. It then registers only the models that respond successfully.
+For each region, it checks whether the models configured in the effective catalog are available in your project. The catalog is resolved from `models.json` with the following precedence:
+
+1. **Workspace**: `.vscode/models.json` (inside your workspace root)
+2. **User**: A private `models.json` in the extension's global storage
+3. **Bundled**: The default catalog shipped with the extension
+
+The extension then registers only the models that respond successfully.
+
+## Custom Model Catalog
+
+You can customize the list of models and region priorities by creating your own `models.json` file. This is useful for organization-specific policies or pinning specific model versions.
+
+### Creating/Editing the Catalog
+
+Use the following commands from the Command Palette (`Ctrl+Shift+P`):
+
+- `Google Agent Platform: Open Workspace models.json`: Creates (if missing) and opens `.vscode/models.json`. This file can be committed to Git to share model configurations with your team.
+- `Google Agent Platform: Open User models.json`: Creates (if missing) and opens your private user-level `models.json`.
+
+### Features
+
+- **Seeding**: On first run, the command will seed your custom file with a copy of the internal catalog.
+- **IntelliSense**: Both files support full JSON schema validation and autocomplete for fields like `vendor` (`google`, `anthropic`, `maas`), required properties, and pricing structures.
+- **Auto-Refresh**: Saving a custom `models.json` automatically triggers a re-discovery process and refreshes the Copilot Chat model picker within ~300ms.
+
+> **Note**: A custom file fully **replaces** the bundled catalog (it is not merged). If your custom file has a parse error, the extension will log an error and fall back to the next tier in the precedence list.
+
 
 ## Supported models
 
