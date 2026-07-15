@@ -9,6 +9,7 @@ Get started quickly with Vertex AI models in VS Code.
   - [2. Authenticate with Google Cloud](#2-authenticate-with-google-cloud)
     - [Option A: Standard Credentials (ADC)](#option-a-standard-credentials-adc)
     - [Option B: Service Accounts (Recommended for Teams)](#option-b-service-accounts-recommended-for-teams)
+    - [Remote SSH, Dev Containers, and Codespaces](#remote-ssh-dev-containers-and-codespaces)
   - [3. Enable Vertex AI](#3-enable-vertex-ai)
   - [4. Set your GCP Project ID in VS Code](#4-set-your-gcp-project-id-in-vs-code)
   - [5. Open the Chat panel](#5-open-the-chat-panel)
@@ -30,12 +31,20 @@ Uses your local `gcloud` identity. Run:
 gcloud auth application-default login
 ```
 
-### Option B: Service Accounts (Recommended for Teams)
+### Option B: Service Accounts
 Use a JSON key without installing the `gcloud` SDK:
-1. Run command: `Google Agent Platform: Paste Service Account JSON Key`
-2. Paste your JSON and give it a name.
+1. Run `Google Agent Platform: Paste Service Account JSON Key` and paste the JSON, or run `Google Agent Platform: Import Service Account JSON File` and select it.
+2. Give the credential a friendly name.
+
+Selected files are validated and imported into VS Code `SecretStorage`. The source path is not retained, so later edits to the file require re-importing it. Importing under the same friendly name offers to replace the stored credential.
 
 See [Service Account Authentication](Service-Account-Authentication) for details.
+
+### Remote SSH, Dev Containers, and Codespaces
+
+Install the extension locally in a remote VS Code window when you want it to use ADC from your client machine. The remote environment does not need `gcloud` installed. If credentials expire, choose **Login with local gcloud**; after successful login the extension refreshes the model list automatically.
+
+You can instead install the extension in the remote workspace host. In that placement, ADC and `gcloud` are resolved on the remote machine.
 
 ## 3. Enable Vertex AI
 

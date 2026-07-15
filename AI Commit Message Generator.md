@@ -31,7 +31,13 @@ The command is available in the Git SCM toolbar as a wand icon and also in the C
 ## Requirements
 
 - The workspace must use Git with staged changes.
-- The `vscode.git` extension must be available.
+- The built-in `vscode.git` extension API must be available in the same VS Code extension host as this extension.
+
+## Remote Development Limitation
+
+VS Code extension APIs cannot be consumed across local/UI and remote/workspace extension hosts. If Git runs remotely while this extension runs locally, commit-message generation shows a warning and is unavailable for that window.
+
+This limitation affects only the commit-message helper. Vertex AI models, chat, workspace file access through VS Code, and tool calling continue to work normally.
 
 ## What it uses
 

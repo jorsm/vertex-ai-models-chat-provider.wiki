@@ -46,22 +46,26 @@ gcloud auth application-default login --project YOUR_PROJECT_ID --quiet
 
 The extension can prompt you for sign-in and attempt recovery when it detects expired credentials.
 
+In a remote window, the action is labelled **Login with local gcloud** when the extension runs in the local/UI host. It then uses the Google Cloud CLI installed on the client, not the SSH host or container, and refreshes models after a successful login. If the extension runs in the workspace host, `gcloud` must be available remotely.
+
 ### Service Accounts
 
 If you see a warning: *"Vertex AI: Could not load Service Account 'Name'..."*:
 
-- You may have deleted the secret or moved the JSON file.
+- The selected stored secret may have been removed or become unreadable.
 - Use `Google Agent Platform: Select Authentication Method` to re-select a valid key or switch back to ADC.
+- To update an imported key after its source file changes, import it again with the same friendly name and confirm **Replace**.
+- Use `Google Agent Platform: Remove Stored Service Account` to delete credentials that are no longer needed.
 - You can suppress this warning for a specific project by clicking **"Don't Show Again"** in the notification.
 
 ## Common problems
 
-| Problem                           | Likely cause                                                     | Fix                                                                                      |
-| --------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| No models appear in Chat          | `vertexAiChat.projectId` missing or invalid                      | Set `vertexAiChat.projectId` in VS Code settings.                                        |
-| Discovery returns no models       | Vertex AI API not enabled, wrong region, or missing model access | Enable Vertex AI API and make sure the chosen models are available in the Model Garden.  |
-| Commit message button not visible | `vscode.git` not available or no Git repository                  | Open a Git-tracked workspace with staged changes.                                        |
-| Cost dashboard warning persists   | `hideBillingWarning` unset                                       | Set `vertexAiChat.hideBillingWarning` to `true` if you understand the estimate behavior. |
+| Problem                                        | Likely cause                                                     | Fix                                                                                                              |
+| ---------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| No models appear in Chat                       | `vertexAiChat.projectId` missing or invalid                      | Set `vertexAiChat.projectId` in VS Code settings.                                                                |
+| Discovery returns no models                    | Vertex AI API not enabled, wrong region, or missing model access | Enable Vertex AI API and make sure the chosen models are available in the Model Garden.                          |
+| Commit messages unavailable in a remote window | `vscode.git` runs in a different extension host                  | Install both extensions in the same host if this secondary feature is required; chat and tools remain available. |
+| Cost dashboard warning persists                | `hideBillingWarning` unset                                       | Set `vertexAiChat.hideBillingWarning` to `true` if you understand the estimate behavior.                         |
 
 ## Old settings migration
 

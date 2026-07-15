@@ -39,6 +39,17 @@ The extension supports three ways to authenticate, resolved in this order:
 
 See [Quick Start](Quick-Start#2-authenticate-with-google-cloud) and [Service Account Authentication](Service-Account-Authentication) for more.
 
+Service Account JSON can be pasted or selected from a file. File selection imports a secure snapshot into VS Code `SecretStorage`; it does not create a long-lived link to the source path.
+
+### Remote Extension Placement
+
+The extension prefers the local/UI extension host but can also run in the workspace host. For Remote SSH, Dev Containers, or Codespaces:
+
+- Install it locally to use ADC and `gcloud` from the client machine.
+- Install it in the remote workspace when credentials intentionally live there.
+
+The authentication recovery action indicates **Login with local gcloud** when it will run on the client. A successful login automatically refreshes model discovery.
+
 ## Example workspace settings
 
 To keep billing tied to a specific project for a repository, use `.vscode/settings.json`:

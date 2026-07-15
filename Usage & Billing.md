@@ -42,7 +42,7 @@ The status bar shows `Today: $X.XX` representing the total estimated cost for th
 The icon next to the cost changes based on your active authentication method:
 - **$(cloud) (Cloud)**: Using standard `gcloud` Application Default Credentials (ADC).
 - **$(key) (Key)**: Using a Service Account stored in VS Code Secrets.
-- **$(file) (File)**: Using a local JSON key file path.
+- **$(file) (File)**: Using a legacy linked JSON key file. New file selections are imported into VS Code Secrets and use the key indicator.
 - **$(pulse) (Pulse)**: Default/Initial state.
 
 ### Detailed Tooltip
