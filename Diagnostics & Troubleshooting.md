@@ -64,6 +64,7 @@ If you see a warning: *"Vertex AI: Could not load Service Account 'Name'..."*:
 | ---------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
 | No models appear in Chat                       | `vertexAiChat.projectId` missing or invalid                      | Set `vertexAiChat.projectId` in VS Code settings.                                                                |
 | Discovery returns no models                    | Vertex AI API not enabled, wrong region, or missing model access | Enable Vertex AI API and make sure the chosen models are available in the Model Garden.                          |
+| Claude Fable 5 is missing                      | Mandatory data-sharing opt-in required                           | See [Enabling Claude Fable 5](Enabling-Claude-Fable-5) for the one-time fix.                                     |
 | Commit messages unavailable in a remote window | `vscode.git` runs in a different extension host                  | Install both extensions in the same host if this secondary feature is required; chat and tools remain available. |
 | Cost dashboard warning persists                | `hideBillingWarning` unset                                       | Set `vertexAiChat.hideBillingWarning` to `true` if you understand the estimate behavior.                         |
 

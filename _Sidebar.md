@@ -10,3 +10,4 @@
 - [Cost Attribution Labels](Cost-Attribution-Labels)
 - [AI Commit Message Generator](AI-Commit-Message-Generator)
 - [Diagnostics & Troubleshooting](Diagnostics-&-Troubleshooting)
+- [Enabling Claude Fable 5](Enabling-Claude-Fable-5)
