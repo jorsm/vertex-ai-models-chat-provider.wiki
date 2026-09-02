@@ -6,8 +6,9 @@ Welcome to the documentation for the **Vertex AI Models Chat Provider** extensio
 
 - **⚡ Native Integration**: Uses standard VS Code Chat without separate UI windows.
 - **🔒 Secure Auth**: Support for ADC (`gcloud auth`) and Service Account JSON keys.
-- **🌐 Remote Development**: Use local ADC in Remote SSH, Dev Containers, and Codespaces without installing `gcloud` in the remote environment.
+- **🌐 Remote Development**: Install the extension in the remote workspace and authenticate in that environment for Remote SSH, Dev Containers, and Codespaces.
 - **🏢 Billing Scoping**: Configure Project IDs per workspace to keep costs separate.
 - **🗂️ Custom Model Catalog**: Override the default model list with workspace (`.vscode/models.json`) or user-level catalogs.
 - **📊 Usage Tracking**: Real-time cost estimation and ECharts-powered dashboard.
+- **🏷️ Cost Attribution Labels**: Opt-in request labels for Gemini and Anthropic Claude PayGo usage in Cloud Billing and BigQuery.
 - **🪄 AI Commit Messages**: Generate professional commit messages using Vertex AI.

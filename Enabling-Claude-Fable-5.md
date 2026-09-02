@@ -1,43 +1,25 @@
-# Enabling Claude Fable 5
+# Enabling Claude Fable 5 and 5.1
 
-If you have enabled **Claude Fable 5** through the Google Cloud Model Garden but it does not appear in the extension's model picker (or fails with a `403 PERMISSION_DENIED` error during discovery), you may need to perform a one-time project-level configuration.
+If **Claude Fable 5** or **Claude Fable 5.1** does not appear in the extension's model picker (or fails with a `403 PERMISSION_DENIED` error during discovery), enable the model in Google Cloud Model Garden and complete its required access terms.
 
 ## The Problem
 
-Unlike other Claude models (like Sonnet or Haiku), **Claude Fable 5** requires a mandatory **provider data-sharing opt-in**. If this is not enabled for your project, the Vertex AI API will reject requests to this model, and the extension's [Smart Discovery](Model-Discovery-&-Project-Switching) process will be unable to register it.
+Both Fable models are covered by Google's **Advanced AI Safety Addendum**. The Fable 5.1 documentation states that prompts and responses can be stored for up to 30 days solely to monitor potential abuse. If the required Model Garden access terms are not accepted for the project, the API rejects the model and [Smart Discovery](Model-Discovery-&-Project-Switching) cannot register it.
 
 ### Symptoms
 
-- Claude Fable 5 enabled in model garden but is missing from the VS Code Chat model picker.
-- The extension's output channel shows an error when probing for `claude-fable-5`.
+- Claude Fable 5 or 5.1 is enabled in Model Garden but is missing from the VS Code Chat model picker.
+- The extension's output channel shows an error when probing for `claude-fable-5` or `claude-fable-5-1`.
 - Other models in the same project work perfectly.
 
-## The Fix
+## Enable the model
 
-To enable the model, you must explicitly opt-in to data sharing with Anthropic for your project. This is a one-time API call per project and location.
+1. Open **Model Garden** in the Google Cloud console for the project configured in `vertexAiChat.projectId`.
+2. Find and enable the required Fable model.
+3. Read and accept the Advanced AI Safety Addendum and any model access terms.
+4. Run **Google Agent Platform: Refresh Models** in VS Code.
 
-### Using `curl`
-
-Run the following command in your terminal (ensure you have `gcloud` authenticated):
-
-```bash
-# Set your Google Cloud Project ID
-PROJECT_ID="your-project-id"
-LOCATION = "your-location" # usually "global" 
-
-curl -X POST \
-  -H "Authorization: Bearer $(gcloud auth print-access-token)" \
-  -H "Content-Type: application/json" \
-  "https://aiplatform.googleapis.com/v1beta1/projects/${PROJECT_ID}/locations/${LOCATION}/publishers/anthropic/models/claude-fable-5:setPublisherModelConfig" \
-  -d '{
-    "publisherModelConfig": { "dataSharingEnabledProvider": "ANTHROPIC" },
-    "updateMask": "dataSharingEnabledProvider"
-  }'
-```
-
-### Why this is required
-
-Newer-generation models like Fable 5 are configured by Anthropic to require data sharing as a condition of use. This means prompts and completions are sent to Anthropic (subject to their retention and review policies). For these models, there is no "no-sharing" mode—you must opt in to use them on the platform.
+See the official [Claude Fable 5 documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/fable-5) and [Claude Fable 5.1 documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/fable-5-1) for the current enablement, region, and data-governance requirements.
 
 ## Verification
 
@@ -45,10 +27,10 @@ After running the fix:
 
 1. Run the command **Google Agent Platform: Refresh Models** in VS Code.
 2. Check the **Vertex AI Models Chat Provider** output channel.
-3. Claude Fable 5 should now appear in your model picker.
+3. The enabled Fable model should now appear in your model picker.
 
 ## Requirements & Caveats
 
-- **IAM Permissions:** You need the `aiplatform.endpoints.setPublisherModelConfig` permission. If you lack this, a Project Admin must run the command.
-- **Data Governance:** Enabling this means your organization agrees to share Fable 5 data with Anthropic. Ensure this aligns with your company's compliance policies.
-- **Persistence:** This setting persists; you do not need to repeat it unless you switch projects or locations.
+- **Data governance:** Review the Advanced AI Safety Addendum with your security and compliance teams before enabling either model.
+- **Project scope:** Model Garden enablement applies to the configured Google Cloud project. Repeat the process when switching to a project that has not accepted the terms.
+- **Region availability:** Let the extension's model discovery select a supported region, or consult the current Google model documentation before pinning a custom catalog or region.

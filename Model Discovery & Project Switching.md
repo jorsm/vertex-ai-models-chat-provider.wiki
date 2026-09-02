@@ -53,6 +53,9 @@ The extension includes model support for Google Gemini, Anthropic Claude, and Ma
 
 ### Google Gemini
 
+- `Gemini 3.8 Flash`
+- `Gemini 3.7 Flash`
+- `Gemini 3.6 Flash`
 - `Gemini 3.5 Flash`
 - `Gemini 3.5 Flash (High)`
 - `Gemini 3 Flash`
@@ -62,8 +65,11 @@ The extension includes model support for Google Gemini, Anthropic Claude, and Ma
 
 ### Anthropic Claude
 
-- `Claude Opus 4.7`
-- `Claude Opus 4.6`
+- `Claude Fable 5.1`
+- `Claude Fable 5`
+- `Claude Opus 5`
+- `Claude Opus 4.8`
+- `Claude Sonnet 5`
 - `Claude Sonnet 4.6`
 - `Claude Haiku 4.5`
 
@@ -72,6 +78,7 @@ The extension includes model support for Google Gemini, Anthropic Claude, and Ma
 - `Qwen3 Coder 480B` (Alibaba)
 - `DeepSeek V3.2` (DeepSeek)
 - `Kimi K2 Thinking` (Moonshot AI)
+- `Grok 4.2 Reasoning` (xAI)
 
 See [Model-as-a-Service (MaaS)](Model-as-a-Service-(MaaS)) for details on open-weight model support, thinking/reasoning modes, and per-model configuration.
 

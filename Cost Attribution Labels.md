@@ -1,8 +1,8 @@
 # Cost Attribution Labels
 
-The extension supports optional cost attribution labels for Vertex AI API requests, with the following limitations:
+The extension supports optional cost attribution labels for Vertex AI API requests.
 
-> **Note**: Labels are currently supported only for **Gemini** and **Model-as-a-Service (MaaS)** open-weight models. The Anthropic/Claude SDK does not support custom labels, so they will not be sent when using Claude models.
+> **Support:** Labels are sent with **Gemini** and **Anthropic Claude** requests. They are not currently attached to MaaS OpenAI-compatible requests. For Gemini and Claude, Google Cloud forwards request labels to Billing only for **PayGo** usage; Provisioned Throughput does not receive them.
 
 ## Table of Contents
 
@@ -14,6 +14,7 @@ The extension supports optional cost attribution labels for Vertex AI API reques
     - [User label](#user-label)
     - [Project label](#project-label)
   - [Label sanitation rules](#label-sanitation-rules)
+  - [Billing visibility and best practices](#billing-visibility-and-best-practices)
   - [What this means for users](#what-this-means-for-users)
 
 ## Why labels matter
@@ -44,7 +45,7 @@ Both `enable` settings are disabled by default to respect privacy.
 If `vertexAiChat.enableUserLabel` is enabled, the value is determined as:
 
 1. **Custom Value**: If `vertexAiChat.userLabelValue` is set, it is used directly.
-2. **Automatic Detection**: If no custom value is set, the extension attempts to read the current Google Cloud account email using `gcloud config get-value account` (or the `client_email` from your active Service Account).
+2. **Automatic Detection**: If no custom value is set, the extension uses the active Service Account `client_email` or the first output line of `gcloud config get-value account` when it is a valid email address. Component-update notices or other CLI output are never used as a label value.
 
 It then sanitizes the value and sends it as:
 
@@ -76,8 +77,16 @@ Labels are transformed to meet GCP requirements:
 
 If a value does not start with a letter, the extension prefixes it with `v_`.
 
+## Billing visibility and best practices
+
+Google documents the [request-label mechanism and its Billing limitations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/add-labels-to-api-calls). The extension uses that documented mechanism for Gemini and Claude. A label is expected in Cloud Billing and BigQuery only for PayGo requests, and billing data can take time to appear after a request.
+
+Prefer an explicit, stable, low-cardinality custom value such as `team-platform` or `employee-123`. Do not put personal, sensitive, or rapidly changing values in labels: label values are visible in billing exports, and Google can stop forwarding a key after too many distinct values.
+
+If an enabled label has neither a usable custom value nor an automatic fallback, the extension sends the request without that label and shows one VS Code warning and one output-channel warning. Set the custom value or disable the setting before relying on the dimension in reports.
+
 ## What this means for users
 
 - Enable one or both settings only if your organization wants richer billing attribution.
-- The extension stores label state in memory and attaches labels to every request sent to the Vertex AI provider.
-- Labels are only sent when the corresponding setting is enabled.
+- Gemini and Claude labels are attached only when the corresponding setting is enabled and has a valid value.
+- MaaS currently logs resolved labels but does not attach them to Google Cloud Billing metadata.

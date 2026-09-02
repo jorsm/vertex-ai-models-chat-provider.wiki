@@ -2,7 +2,7 @@
 
 While the local dashboard provides real-time estimates, large teams often need a single source of truth for cross-user reporting and historical analysis. By using **Google Cloud Billing Export to BigQuery**, you can query the exact costs attributed to your VS Code sessions using SQL.
 
-> **Note**: Cost attribution labels are currently supported only for **Gemini** and **Model-as-a-Service (MaaS)** open-weight models. Claude models do not support custom labels due to limitations in the Anthropic SDK.
+> **Note**: Cost attribution labels are sent for **Gemini** and **Anthropic Claude** requests. MaaS requests do not currently receive billing labels. Google forwards request labels to Cloud Billing only for **PayGo** usage; Provisioned Throughput does not receive them.
 
 ## Table of Contents
 - [Advanced Billing Reports](#advanced-billing-reports)
@@ -30,7 +30,7 @@ To use this feature, you must first enable the billing export in the Google Clou
 3. Enable **Standard usage cost** (and optionally **Detailed usage cost**).
 4. Select or create a BigQuery dataset to store the logs.
 
-For detailed steps, see the [official Google Cloud documentation](https://cloud.google.com/billing/docs/how-to/export-data-bigquery).
+For detailed steps, see the [official Google Cloud billing-export guide](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery) and the [standard usage export schema](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage).
 
 ## Querying the Data
 
@@ -68,7 +68,7 @@ To see who is spending the most across all projects:
 
 ```sql
 SELECT
-  (SELECT value FROM UNNEST(labels) WHERE key = 'vscode-vertex-ai-user' LIMIT 1) AS user_email,
+  (SELECT value FROM UNNEST(labels) WHERE key = 'vscode-vertex-ai-user' LIMIT 1) AS label_user,
   SUM(cost) as total_raw_cost,
   SUM(cost + IFNULL((SELECT SUM(c.amount) FROM UNNEST(credits) AS c), 0)) AS total_net_cost
 FROM `your-billing-project.your_dataset.gcp_billing_export_v1_XXXXXX`
@@ -79,4 +79,4 @@ ORDER BY total_net_cost DESC
 
 ## Requirements for Reporting
 
-For the queries above to return useful data, you **must** enable the attribution labels in your VS Code settings. See the [Cost Attribution Labels](Cost-Attribution-Labels) page for instructions on how to opt-in.
+For the queries above to return useful data, you **must** enable the attribution labels in your VS Code settings and use PayGo requests. Prefer stable non-sensitive, low-cardinality values in `userLabelValue` and `projectLabelValue`. See the [Cost Attribution Labels](Cost-Attribution-Labels) page for the complete behavior and opt-in instructions.

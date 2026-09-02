@@ -7,6 +7,7 @@ Configure the extension with your Google Cloud project and usage preferences.
 - [Setup \& Configuration](#setup--configuration)
   - [Table of Contents](#table-of-contents)
   - [Key settings](#key-settings)
+  - [Cost attribution labels](#cost-attribution-labels)
   - [Authentication Methods](#authentication-methods)
   - [Example workspace settings](#example-workspace-settings)
   - [Workspace vs global settings](#workspace-vs-global-settings)
@@ -24,10 +25,16 @@ All settings use the `vertexAiChat` namespace.
 | `vertexAiChat.projectId`               | `string`  | `""`    | Required. The GCP Project ID used for Vertex AI authentication and model discovery. Supports resource-aware scoping. |
 | `vertexAiChat.retryMaxDurationMinutes` | `integer` | `30`    | Maximum retry duration for transient API failures such as `429` or `503`.                                            |
 | `vertexAiChat.hideBillingWarning`      | `boolean` | `false` | Hide the estimated cost warning banner in the usage dashboard.                                                       |
-| `vertexAiChat.enableUserLabel`         | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-user` label to requests. **Note**: Only supported for Gemini and MaaS models.      |
-| `vertexAiChat.userLabelValue`          | `string`  | `""`    | Optional. Custom value for the user label. If empty, derived from active identity.                                   |
-| `vertexAiChat.enableProjectLabel`      | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-project` label to requests. **Note**: Only supported for Gemini and MaaS models.   |
-| `vertexAiChat.projectLabelValue`       | `string`  | `""`    | Optional. Custom value for the project label. If empty, derived from workspace name.                                 |
+| `vertexAiChat.enableUserLabel`         | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-user` label to Gemini and Claude requests. A warning is shown if no valid value resolves. |
+| `vertexAiChat.userLabelValue`          | `string`  | `""`    | Optional stable user identifier. If empty, derived from the active identity.                                         |
+| `vertexAiChat.enableProjectLabel`      | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-project` label to Gemini and Claude requests. A warning is shown if no valid value resolves. |
+| `vertexAiChat.projectLabelValue`       | `string`  | `""`    | Optional stable project identifier. If empty, derived from the workspace name.                                       |
+
+## Cost attribution labels
+
+Labels are sent for Gemini and Anthropic Claude PayGo requests. MaaS does not currently receive billing labels, and labels are not forwarded to Billing for Provisioned Throughput. Use `userLabelValue` and `projectLabelValue` for stable report dimensions; otherwise the extension derives values from the active identity and workspace.
+
+Use non-sensitive, low-cardinality values. Google cautions that labels appear in billing exports and can stop being forwarded after too many distinct values. See [Google's request-label documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/add-labels-to-api-calls) and [Cost Attribution Labels](Cost-Attribution-Labels) for the full behavior.
 
 ## Authentication Methods
 
