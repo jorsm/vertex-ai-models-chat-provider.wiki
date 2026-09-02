@@ -53,6 +53,7 @@ The extension includes model support for Google Gemini, Anthropic Claude, and Ma
 
 ### Google Gemini
 
+- `Gemini 3.6 Flash`
 - `Gemini 3.5 Flash`
 - `Gemini 3.5 Flash (High)`
 - `Gemini 3 Flash`
@@ -64,6 +65,7 @@ The extension includes model support for Google Gemini, Anthropic Claude, and Ma
 
 - `Claude Opus 4.7`
 - `Claude Opus 4.6`
+- `Claude Sonnet 5`
 - `Claude Sonnet 4.6`
 - `Claude Haiku 4.5`
 
