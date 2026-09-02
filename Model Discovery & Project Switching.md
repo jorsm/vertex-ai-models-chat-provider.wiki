@@ -69,6 +69,8 @@ The extension includes model support for Google Gemini, Anthropic Claude, and Ma
 - `Claude Fable 5`
 - `Claude Opus 5`
 - `Claude Opus 4.8`
+- `Claude Opus 4.7`
+- `Claude Opus 4.6`
 - `Claude Sonnet 5`
 - `Claude Sonnet 4.6`
 - `Claude Haiku 4.5`
