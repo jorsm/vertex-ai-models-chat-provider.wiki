@@ -14,6 +14,7 @@ Configure the extension with your Google Cloud project and usage preferences.
   - [Automatic configuration migration](#automatic-configuration-migration)
   - [Custom Model Catalog](#custom-model-catalog)
   - [Retry behavior](#retry-behavior)
+  - [Commit message prompt](#commit-message-prompt)
   - [Recommended settings](#recommended-settings)
 
 ## Key settings
@@ -22,13 +23,14 @@ All settings use the `vertexAiChat` namespace.
 
 | Setting                                | Type      | Default | Description                                                                                                          |
 | -------------------------------------- | --------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
-| `vertexAiChat.projectId`               | `string`  | `""`    | Required. The GCP Project ID used for Vertex AI authentication and model discovery. Supports resource-aware scoping. |
+| `vertexAiChat.projectId`               | `string`  | `""`    | Required. The GCP Project ID used for Vertex AI authentication and model discovery. Can be set globally or per workspace. |
 | `vertexAiChat.retryMaxDurationMinutes` | `integer` | `30`    | Maximum retry duration for transient API failures such as `429` or `503`.                                            |
-| `vertexAiChat.hideBillingWarning`      | `boolean` | `false` | Hide the estimated cost warning banner in the usage dashboard.                                                       |
 | `vertexAiChat.enableUserLabel`         | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-user` label to Gemini and Claude requests. A warning is shown if no valid value resolves. |
 | `vertexAiChat.userLabelValue`          | `string`  | `""`    | Optional stable user identifier. If empty, derived from the active identity.                                         |
 | `vertexAiChat.enableProjectLabel`      | `boolean` | `false` | Opt in to add a `vscode-vertex-ai-project` label to Gemini and Claude requests. A warning is shown if no valid value resolves. |
 | `vertexAiChat.projectLabelValue`       | `string`  | `""`    | Optional stable project identifier. If empty, derived from the workspace name.                                       |
+| `vertexAiChat.hideBillingWarning`      | `boolean` | `false` | Hide the estimated cost warning banner in the usage dashboard.                                                       |
+| `vertexAiChat.commitMessagePrompt`     | `string`  | `""`    | Replace the default system prompt used to generate Git commit messages.                                               |
 
 ## Cost attribution labels
 
@@ -72,7 +74,7 @@ To keep billing tied to a specific project for a repository, use `.vscode/settin
 - **Workspace settings** are useful when you switch between multiple projects or clients.
 - **Global settings** are fine for a single development environment.
 
-Most settings are **resource-aware**, meaning you can override them at the Workspace Folder level in multi-root workspaces. This is particularly useful for `vertexAiChat.projectId` and cost attribution labels.
+`vertexAiChat.userLabelValue`, `vertexAiChat.projectLabelValue`, and `vertexAiChat.commitMessagePrompt` are **resource-scoped**, so they can be overridden at the Workspace Folder level in multi-root workspaces. The other settings apply to the VS Code window and can be configured globally or for the workspace.
 
 The extension automatically re-runs model discovery when `vertexAiChat.projectId` changes.
 
@@ -96,6 +98,12 @@ See [Model Discovery & Project Switching](Model-Discovery-&-Project-Switching#cu
 
 `vertexAiChat.retryMaxDurationMinutes` controls how long the extension will retry transient API failures
 before failing the request. This helps reduce interruptions from temporary rate limits or service unavailability.
+
+## Commit message prompt
+
+`vertexAiChat.commitMessagePrompt` replaces the default Conventional Commits system prompt used by **Google Agent Platform: Generate Commit Message**. Leave it empty to retain the built-in behavior. Because a custom value is a complete replacement, include all formatting and output constraints your team needs.
+
+See [AI Commit Message Generator](AI-Commit-Message-Generator#customize-the-prompt) for an example and multi-root behavior.
 
 ## Recommended settings
 
