@@ -2,7 +2,7 @@
 
 While the local dashboard provides real-time estimates, large teams often need a single source of truth for cross-user reporting and historical analysis. By using **Google Cloud Billing Export to BigQuery**, you can query the exact costs attributed to your VS Code sessions using SQL.
 
-> **Note**: Cost attribution labels are sent for **Gemini** and **Anthropic Claude** requests. MaaS requests do not currently receive billing labels. Google forwards request labels to Cloud Billing only for **PayGo** usage; Provisioned Throughput does not receive them.
+> **Note**: Cost attribution labels are sent for **Gemini** and **Anthropic Claude** requests. Grok requests do not currently receive billing labels. Google forwards request labels to Cloud Billing only for **PayGo** usage; Provisioned Throughput does not receive them.
 
 ## Table of Contents
 - [Advanced Billing Reports](#advanced-billing-reports)

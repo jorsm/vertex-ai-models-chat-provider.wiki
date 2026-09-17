@@ -2,7 +2,7 @@
 
 The extension supports optional cost attribution labels for Vertex AI API requests.
 
-> **Support:** Labels are sent with **Gemini** and **Anthropic Claude** requests. They are not currently attached to MaaS OpenAI-compatible requests. For Gemini and Claude, Google Cloud forwards request labels to Billing only for **PayGo** usage; Provisioned Throughput does not receive them.
+> **Support:** Labels are sent with **Gemini** and **Anthropic Claude** requests. They are not currently attached to Grok requests through Vertex AI's OpenAI-compatible endpoint. For Gemini and Claude, Google Cloud forwards request labels to Billing only for **PayGo** usage; Provisioned Throughput does not receive them.
 
 ## Table of Contents
 
@@ -89,4 +89,4 @@ If an enabled label has neither a usable custom value nor an automatic fallback,
 
 - Enable one or both settings only if your organization wants richer billing attribution.
 - Gemini and Claude labels are attached only when the corresponding setting is enabled and has a valid value.
-- MaaS currently logs resolved labels but does not attach them to Google Cloud Billing metadata.
+- Grok currently logs resolved labels but does not attach them to Google Cloud Billing metadata.

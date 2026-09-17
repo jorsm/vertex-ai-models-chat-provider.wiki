@@ -65,6 +65,8 @@ The extension calculates cost using:
 
 Each value is converted from tokens to dollars using the model pricing values and then summed.
 
+Models with tiered long-context pricing include a second rate card in the catalog. When the complete input context exceeds that card's threshold, the extension applies the long-context rates to every token in the request. The model picker shows the short-context input and output rates; hover over a model to see both tiers and cache pricing.
+
 > Important: These are local cost estimates only. The final billed amount appears in the Google Cloud Billing Console.
 
 ## Billing warning

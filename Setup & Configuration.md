@@ -34,7 +34,7 @@ All settings use the `vertexAiChat` namespace.
 
 ## Cost attribution labels
 
-Labels are sent for Gemini and Anthropic Claude PayGo requests. MaaS does not currently receive billing labels, and labels are not forwarded to Billing for Provisioned Throughput. Use `userLabelValue` and `projectLabelValue` for stable report dimensions; otherwise the extension derives values from the active identity and workspace.
+Labels are sent for Gemini and Anthropic Claude PayGo requests. Grok does not currently receive billing labels, and labels are not forwarded to Billing for Provisioned Throughput. Use `userLabelValue` and `projectLabelValue` for stable report dimensions; otherwise the extension derives values from the active identity and workspace.
 
 Use non-sensitive, low-cardinality values. Google cautions that labels appear in billing exports and can stop being forwarded after too many distinct values. See [Google's request-label documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/add-labels-to-api-calls) and [Cost Attribution Labels](Cost-Attribution-Labels) for the full behavior.
 

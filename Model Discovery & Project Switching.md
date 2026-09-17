@@ -41,7 +41,7 @@ Use the following commands from the Command Palette (`Ctrl+Shift+P`):
 ### Features
 
 - **Seeding**: On first run, the command will seed your custom file with a copy of the internal catalog.
-- **IntelliSense**: Both files support full JSON schema validation and autocomplete for fields like `vendor` (`google`, `anthropic`, `maas`), required properties, and pricing structures.
+- **IntelliSense**: Both files support full JSON schema validation and autocomplete for fields like `vendor` (`google`, `anthropic`, `grok`), required properties, and pricing structures.
 - **Auto-Refresh**: Saving a custom `models.json` automatically triggers a re-discovery process and refreshes the Copilot Chat model picker within ~300ms.
 
 > **Note**: A custom file fully **replaces** the bundled catalog (it is not merged). If your custom file has a parse error, the extension will log an error and fall back to the next tier in the precedence list.
@@ -49,40 +49,39 @@ Use the following commands from the Command Palette (`Ctrl+Shift+P`):
 
 ## Supported models
 
-The extension includes model support for Google Gemini, Anthropic Claude, and MaaS open-weight models.
+The bundled catalog focuses on Google Gemini, Anthropic Claude, and xAI Grok models suited to coding and agent workflows.
 
 ### Google Gemini
 
 - `Gemini 3.8 Flash`
+- `Gemini 3.8 Flash (High)`
 - `Gemini 3.7 Flash`
-- `Gemini 3.6 Flash`
-- `Gemini 3.5 Flash`
-- `Gemini 3.5 Flash (High)`
+- `Gemini 3.7 Flash (High)`
 - `Gemini 3 Flash`
 - `Gemini 3 Flash (High)`
 - `Gemini 3.1 Pro`
-- `Gemini 3.1 Pro (High)`
 
 ### Anthropic Claude
 
 - `Claude Fable 5.1`
+- `Claude Fable 5.1 (Max)`
 - `Claude Fable 5`
+- `Claude Fable 5 (Max)`
 - `Claude Opus 5`
+- `Claude Opus 5 (Max)`
 - `Claude Opus 4.8`
-- `Claude Opus 4.7`
-- `Claude Opus 4.6`
 - `Claude Sonnet 5`
+- `Claude Sonnet 5 (Max)`
 - `Claude Sonnet 4.6`
 - `Claude Haiku 4.5`
 
-### MaaS — Open-Weight Models
+### xAI Grok
 
-- `Qwen3 Coder 480B` (Alibaba)
-- `DeepSeek V3.2` (DeepSeek)
-- `Kimi K2 Thinking` (Moonshot AI)
-- `Grok 4.2 Reasoning` (xAI)
+- `Grok 4.6` (High effort by default)
+- `Grok 4.6 (Low)`
+- `Grok 4.6 (Medium)`
 
-See [Model-as-a-Service (MaaS)](Model-as-a-Service-(MaaS)) for details on open-weight model support, thinking/reasoning modes, and per-model configuration.
+See [Grok 4.6](Grok-4.6) for availability, reasoning effort, vision, pricing, and custom-catalog details.
 
 ## Switching projects
 
