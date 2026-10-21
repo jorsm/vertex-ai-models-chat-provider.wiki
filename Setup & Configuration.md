@@ -46,7 +46,7 @@ The extension supports three ways to authenticate, resolved in this order:
 2. **Environment Variable**: `GOOGLE_APPLICATION_CREDENTIALS` pointing to a key file.
 3. **Application Default Credentials**: Standard `gcloud auth` login.
 
-See [Quick Start](Quick-Start#2-authenticate-with-google-cloud) and [Service Account Authentication](Service-Account-Authentication) for more.
+See [Quick Start](Quick-Start#2-authenticate-with-google-cloud) and [Service Account Authentication](Service-Account-Authentication) for more. If your machine connects to the internet through a corporate HTTP proxy or VPN (including `.pac` scripts), see [Using `gcloud` behind a corporate network proxy or VPN](Diagnostics-&-Troubleshooting#using-gcloud-behind-a-corporate-network-proxy-or-vpn).
 
 Service Account JSON can be pasted or selected from a file. File selection imports a secure snapshot into VS Code `SecretStorage`; it does not create a long-lived link to the source path.
 
