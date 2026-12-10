@@ -72,6 +72,8 @@ Open the VS Code Chat panel and select the **Google Cloud Vertex AI** provider.
 
 Once your project is configured, the extension automatically discovers available models in your Google Cloud project and region.
 
+> **Warning (Copilot SDK in multi-window VS Code):** If you use **Copilot SDK** instead of **Local** chat mode while multiple VS Code windows are open, requests may be routed through another window's Extension Host (applying its workspace overrides and writing logs there). Prefer **Local** chat mode when working across multiple windows with different projects or settings. See [Multi-window VS Code behavior with Copilot SDK](Diagnostics-&-Troubleshooting#multi-window-vs-code-behavior-with-copilot-sdk).
+
 ## 6. Refresh models manually (optional)
 
 If you update model access or project permissions, run the command:

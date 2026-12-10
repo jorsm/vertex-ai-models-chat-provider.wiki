@@ -13,6 +13,7 @@ Use these steps when the extension does not behave as expected.
     - [Service Accounts](#service-accounts)
     - [Using `gcloud` behind a corporate network proxy or VPN](#using-gcloud-behind-a-corporate-network-proxy-or-vpn)
       - [Switching between direct and VPN networks with a single command (`gcloud` configurations)](#switching-between-direct-and-vpn-networks-with-a-single-command-gcloud-configurations)
+  - [Multi-window VS Code behavior with Copilot SDK](#multi-window-vs-code-behavior-with-copilot-sdk)
   - [Common problems](#common-problems)
   - [Old settings migration](#old-settings-migration)
   - [Debug tools](#debug-tools)
@@ -91,6 +92,22 @@ Instead of manually setting and unsetting the proxy properties every time you to
 
 After switching configurations, run `Google Agent Platform: Refresh Models` from the VS Code Command Palette.
 
+## Multi-window VS Code behavior with Copilot SDK
+
+> **Warning:** This applies when using VS Code Chat in **Copilot SDK** mode instead of **Local** mode.
+
+VS Code's **Local** chat runs directly in the active window's Extension Host, so it always uses that window's workspace settings (`vertexAiChat.projectId`, `enableProjectLabel`, `projectLabelValue`, `thinkingEffortByModel`) and logs to that window's Output channel.
+
+By contrast, **Copilot SDK** runs in a single shared `agenthost` process across all open VS Code windows, and its BYOK bridge binds to **one** window's Extension Host (typically the first window opened). When multiple VS Code windows are open:
+
+- **Workspace overrides from another window may apply:** A Copilot SDK chat started in Window B can be routed through Window A. If Window A has no folder open, uses a different `projectId`/`projectLabelValue`, or overrides `vertexAiChat.enableProjectLabel` to `false`, requests may be attributed to the wrong project or fail (for example, `HTTP 400: Missing required label 'vscode-vertex-ai-project'`, retried by Copilot SDK as `502`).
+- **Logs appear in the bridge window:** Your active window's **Google Agent Platform for Copilot Chat** Output channel may show no request logs while the failure is logged in the other open window (which also shows a blocking notification with **Show Output**).
+
+### Workarounds
+
+1. Prefer **Local** chat mode when working across multiple open VS Code windows with different settings or projects.
+2. Alternatively, keep a single VS Code window open (or open your primary workspace first), and avoid leaving an empty window or a workspace with `enableProjectLabel: false` open alongside proxy-enforced workspaces.
+
 ## Common problems
 
 | Problem                                        | Likely cause                                                     | Fix                                                                                                                                                           |
@@ -98,6 +115,7 @@ After switching configurations, run `Google Agent Platform: Refresh Models` from
 | No models appear in Chat                       | `vertexAiChat.projectId` missing or invalid                      | Set `vertexAiChat.projectId` in VS Code settings.                                                                                                             |
 | Discovery returns no models                    | Vertex AI API not enabled, wrong region, or missing model access | Enable Vertex AI API and make sure the chosen models are available in the Model Garden.                                                                       |
 | `gcloud` command times out (`gcloud timed out`) | Corporate network proxy / VPN blocks direct CLI connections     | Configure proxy settings in `gcloud` (see [Using `gcloud` behind a corporate network proxy or VPN](#using-gcloud-behind-a-corporate-network-proxy-or-vpn)). |
+| Copilot SDK returns `502` / missing-label `400` or active Output channel is empty | Another VS Code window is hosting the shared Copilot SDK `agenthost` BYOK bridge | Switch to **Local** chat mode or close conflicting VS Code windows (see [Multi-window VS Code behavior with Copilot SDK](#multi-window-vs-code-behavior-with-copilot-sdk)). |
 | Claude Fable 5 is missing                      | Mandatory data-sharing opt-in required                           | See [Enabling Claude Fable 5](Enabling-Claude-Fable-5) for the one-time fix.                                                                                  |
 | Commit messages unavailable in a remote window | `vscode.git` runs in a different extension host                  | Install both extensions in the same host if this secondary feature is required; chat and tools remain available.                                              |
 | Cost dashboard warning persists                | `hideBillingWarning` unset                                       | Set `vertexAiChat.hideBillingWarning` to `true` if you understand the estimate behavior.                                                                      |
