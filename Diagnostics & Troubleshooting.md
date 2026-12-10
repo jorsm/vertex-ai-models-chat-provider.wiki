@@ -14,6 +14,7 @@ Use these steps when the extension does not behave as expected.
     - [Using `gcloud` behind a corporate network proxy or VPN](#using-gcloud-behind-a-corporate-network-proxy-or-vpn)
       - [Switching between direct and VPN networks with a single command (`gcloud` configurations)](#switching-between-direct-and-vpn-networks-with-a-single-command-gcloud-configurations)
   - [Multi-window VS Code behavior with Copilot SDK](#multi-window-vs-code-behavior-with-copilot-sdk)
+    - [Workarounds](#workarounds)
   - [Common problems](#common-problems)
   - [Old settings migration](#old-settings-migration)
   - [Debug tools](#debug-tools)
